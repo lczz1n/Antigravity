@@ -59,7 +59,7 @@ func _ready() -> void:
 	_assert(not hud.interact_button.visible, "Interact button hidden when no target")
 
 	# Within range (< 3.0m)
-	player.global_position = Vector3(-1.8, 0.15, -0.45)
+	player.global_position = Vector3(-1.8, 0.15, 0.75)
 	_aim_player_at(player, gpu.global_position)
 	inter._physics_process(0.016)
 	_assert(inter.get_current_target() == gpu, "InteractionRay detects GPU_Module within range")

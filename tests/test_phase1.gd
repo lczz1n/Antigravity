@@ -102,7 +102,7 @@ func _ready() -> void:
 
 	# 7. Test InteractButton signal
 	game_events.interact_pressed.connect(func(): _interact_count += 1)
-	hud.interact_button.pressed.emit()
+	hud.interact_button.button_down.emit()
 	_assert(_interact_count == 1, "InteractButton emits GameEvents.interact_pressed")
 
 	print("=== Summary: %d failures ===" % _failures.size())
