@@ -11,5 +11,11 @@ signal inspect_state_changed(is_inspecting: bool, item_name: String, item_descri
 signal player_spawned(player: Node3D)
 signal ui_modal_state_changed(is_open: bool)
 
-# Future multiplayer & economy hooks (prepared for Phases 3-8)
+# Phase 3: Computer & Component assembly signals
+signal computer_ui_requested(computer: Node3D)
+signal computer_state_changed(computer: Node3D, new_state: int)
+signal component_installed(computer: Node3D, slot_name: String, component_name: String)
+signal component_removed(computer: Node3D, slot_name: String, component_name: String)
+
+# Future multiplayer & economy hooks (prepared for Phases 4-8)
 signal network_object_state_changed(object_id: String, state_data: Dictionary)

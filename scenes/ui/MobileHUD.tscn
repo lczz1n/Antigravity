@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://mobile_hud_001"]
+[gd_scene load_steps=5 format=3 uid="uid://mobile_hud_001"]
 
 [ext_resource type="Script" path="res://scripts/ui/MobileHUD.gd" id="1_hud"]
 [ext_resource type="Script" path="res://scripts/ui/VirtualJoystick.gd" id="2_joy"]
 [ext_resource type="Script" path="res://scripts/ui/CameraTouchPad.gd" id="3_cam"]
+[ext_resource type="Script" path="res://scripts/ui/ComputerAssemblyUI.gd" id="4_comp_ui"]
 
 [node name="MobileHUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -96,10 +97,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -160.0
+offset_left = -180.0
 offset_top = 24.0
-offset_right = 160.0
-offset_bottom = 86.0
+offset_right = 180.0
+offset_bottom = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_alignment = 1
@@ -169,3 +170,68 @@ text = "Descrição"
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 text = "FECHAR INSPEÇÃO"
+
+[node name="ComputerAssemblyUI" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -240.0
+offset_right = 330.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_comp_ui")
+
+[node name="Margin" type="MarginContainer" parent="Root/ComputerAssemblyUI"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Root/ComputerAssemblyUI/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="VBoxContainer" parent="Root/ComputerAssemblyUI/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="Root/ComputerAssemblyUI/Margin/VBox/Header"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Estação Neural 01"
+
+[node name="StatsLabel" type="Label" parent="Root/ComputerAssemblyUI/Margin/VBox/Header"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "0.0 TF | 0 / 0 W"
+
+[node name="FeedbackLabel" type="Label" parent="Root/ComputerAssemblyUI/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="SlotsContainer" type="VBoxContainer" parent="Root/ComputerAssemblyUI/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Footer" type="HBoxContainer" parent="Root/ComputerAssemblyUI/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PowerButton" type="Button" parent="Root/ComputerAssemblyUI/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "LIGAR"
+
+[node name="CloseButton" type="Button" parent="Root/ComputerAssemblyUI/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "FECHAR"

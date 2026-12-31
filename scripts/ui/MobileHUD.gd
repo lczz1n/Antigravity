@@ -16,6 +16,7 @@ class_name MobileHUD
 @onready var inspect_title: Label = $Root/InspectOverlay/InfoPanel/VBox/InspectTitle
 @onready var inspect_desc: Label = $Root/InspectOverlay/InfoPanel/VBox/InspectDesc
 @onready var inspect_close_button: Button = $Root/InspectOverlay/InfoPanel/VBox/CloseInspectButton
+@onready var computer_assembly_ui: ComputerAssemblyUI = $Root/ComputerAssemblyUI
 
 var _player: PlayerController = null
 var _primary_action_id: String = ""
@@ -29,6 +30,7 @@ func _ready() -> void:
 	GameEvents.hold_progress_changed.connect(_on_hold_progress_changed)
 	GameEvents.carry_state_changed.connect(_on_carry_state_changed)
 	GameEvents.inspect_state_changed.connect(_on_inspect_state_changed)
+	GameEvents.computer_ui_requested.connect(_on_computer_ui_requested)
 
 	var existing_player := get_tree().get_first_node_in_group("player")
 	if existing_player is PlayerController:
@@ -174,3 +176,9 @@ func _on_inspect_drag(delta: Vector2) -> void:
 func _on_close_inspect_pressed() -> void:
 	if _player and _player.interaction_system:
 		_player.interaction_system.stop_inspection()
+
+
+func _on_computer_ui_requested(computer: Node3D) -> void:
+	if computer_assembly_ui and computer is ModularComputer:
+		var inter: InteractionSystem = _player.interaction_system if _player else null
+		computer_assembly_ui.open_for_computer(computer as ModularComputer, inter)

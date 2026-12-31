@@ -224,6 +224,15 @@ func get_carried_item() -> CarryableItem:
 	return _carried_item
 
 
+func release_carried_item_for_install() -> CarryableItem:
+	if not is_carrying():
+		return null
+	var item := _carried_item
+	_carried_item = null
+	GameEvents.carry_state_changed.emit(false, "")
+	return item
+
+
 func pickup_item(item: CarryableItem) -> bool:
 	if item == null or is_carrying() or is_inspecting():
 		return false

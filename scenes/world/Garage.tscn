@@ -1,10 +1,12 @@
-[gd_scene load_steps=47 format=3 uid="uid://garage_world_001"]
+[gd_scene load_steps=54 format=3 uid="uid://garage_world_001"]
 
 [ext_resource type="Script" path="res://scripts/world/GarageWorld.gd" id="1_world"]
 [ext_resource type="Script" path="res://scripts/interaction/PlacementSurface.gd" id="2_surface"]
 [ext_resource type="Script" path="res://scripts/interaction/DrawerInteractable.gd" id="3_drawer"]
 [ext_resource type="Script" path="res://scripts/interaction/RackInteractable.gd" id="4_rack"]
 [ext_resource type="Script" path="res://scripts/interaction/CarryableItem.gd" id="5_carry"]
+[ext_resource type="Script" path="res://scripts/computer/HardwareComponent.gd" id="6_hw"]
+[ext_resource type="PackedScene" uid="uid://modular_computer_001" path="res://scenes/computer/ModularComputer.tscn" id="7_pc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
 sky_top_color = Color(0.08, 0.24, 0.3, 1)
@@ -195,6 +197,27 @@ size = Vector3(0.18, 0.05, 0.04)
 
 [sub_resource type="BoxShape3D" id="Shape_RAM"]
 size = Vector3(0.18, 0.05, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_Motherboard"]
+material = SubResource("Mat_PetrolTeal")
+size = Vector3(0.04, 0.28, 0.26)
+
+[sub_resource type="BoxShape3D" id="Shape_Motherboard"]
+size = Vector3(0.04, 0.28, 0.26)
+
+[sub_resource type="BoxMesh" id="Mesh_CPU"]
+material = SubResource("Mat_WoodCreamBench")
+size = Vector3(0.09, 0.09, 0.04)
+
+[sub_resource type="BoxShape3D" id="Shape_CPU"]
+size = Vector3(0.09, 0.09, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_SSD"]
+material = SubResource("Mat_CoralAccent")
+size = Vector3(0.12, 0.04, 0.06)
+
+[sub_resource type="BoxShape3D" id="Shape_SSD"]
+size = Vector3(0.12, 0.04, 0.06)
 
 [node name="Garage" type="Node3D"]
 script = ExtResource("1_world")
@@ -405,15 +428,9 @@ mesh = SubResource("Mesh_Drawer")
 [node name="Collision" type="CollisionShape3D" parent="Props/WorkbenchMain/ToolDrawer"]
 shape = SubResource("Shape_Drawer")
 
-[node name="StarterPC" type="Node3D" parent="Props/WorkbenchMain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 1.14, 0)
-
-[node name="Case" type="MeshInstance3D" parent="Props/WorkbenchMain/StarterPC"]
-mesh = SubResource("Mesh_PCCase")
-
-[node name="StatusLED" type="MeshInstance3D" parent="Props/WorkbenchMain/StarterPC"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.24)
-mesh = SubResource("Mesh_RackLED")
+[node name="EstacaoNeural01" parent="Props/WorkbenchMain" instance=ExtResource("7_pc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 1.18, 0)
+display_name = "Estação Neural 01"
 
 [node name="StarterMonitor" type="Node3D" parent="Props/WorkbenchMain"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.12, -0.12)
@@ -531,10 +548,13 @@ shape = SubResource("Shape_BenchTop")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.96, -0.45)
 collision_layer = 4
 collision_mask = 5
-script = ExtResource("5_carry")
+script = ExtResource("6_hw")
 display_name = "Placa de Vídeo N-400"
-description = "Acelerador neural de entrada para computação em TF."
+description = "Acelerador neural de entrada (12.5 TF, 150W)."
 item_type = "gpu"
+slot_type = 4
+compute_tf = 12.5
+power_watts = 150.0
 
 [node name="Mesh" type="MeshInstance3D" parent="Items/GPU_Module"]
 mesh = SubResource("Mesh_GPU")
@@ -546,10 +566,12 @@ shape = SubResource("Shape_GPU")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.04, 0.2)
 collision_layer = 4
 collision_mask = 5
-script = ExtResource("5_carry")
+script = ExtResource("6_hw")
 display_name = "Fonte Modular 650W"
-description = "Unidade de energia estabilizada para estações e racks."
+description = "Unidade de energia estabilizada de 650W."
 item_type = "psu"
+slot_type = 5
+psu_capacity_watts = 650.0
 
 [node name="Mesh" type="MeshInstance3D" parent="Items/PSU_Unit"]
 mesh = SubResource("Mesh_PSU")
@@ -561,13 +583,92 @@ shape = SubResource("Shape_PSU")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.0, 0.8)
 collision_layer = 4
 collision_mask = 5
-script = ExtResource("5_carry")
+script = ExtResource("6_hw")
 display_name = "Memória DDR5 16GB"
-description = "Módulo de memória de alta largura de banda."
+description = "Módulo DDR5 de alta largura de banda (1.5 TF, 15W)."
 item_type = "ram"
+slot_type = 2
+ram_type = "DDR5"
+compute_tf = 1.5
+power_watts = 15.0
 
 [node name="Mesh" type="MeshInstance3D" parent="Items/RAM_Stick"]
 mesh = SubResource("Mesh_RAM")
 
 [node name="Collision" type="CollisionShape3D" parent="Items/RAM_Stick"]
 shape = SubResource("Shape_RAM")
+
+[node name="Motherboard_AM5" type="RigidBody3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.12, -0.25)
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("6_hw")
+display_name = "Placa-mãe N-B650"
+description = "Base modular socket N-AM5 com suporte DDR5 (45W)."
+item_type = "motherboard"
+slot_type = 0
+socket_type = "N-AM5"
+ram_type = "DDR5"
+power_watts = 45.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Items/Motherboard_AM5"]
+mesh = SubResource("Mesh_Motherboard")
+
+[node name="Collision" type="CollisionShape3D" parent="Items/Motherboard_AM5"]
+shape = SubResource("Shape_Motherboard")
+
+[node name="CPU_Neural" type="RigidBody3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.66, 0.25)
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("6_hw")
+display_name = "CPU Neural N5"
+description = "Processador N-AM5 (4.0 TF, 65W)."
+item_type = "cpu"
+slot_type = 1
+socket_type = "N-AM5"
+compute_tf = 4.0
+power_watts = 65.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Items/CPU_Neural"]
+mesh = SubResource("Mesh_CPU")
+
+[node name="Collision" type="CollisionShape3D" parent="Items/CPU_Neural"]
+shape = SubResource("Shape_CPU")
+
+[node name="SSD_NVMe" type="RigidBody3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.64, 0.7)
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("6_hw")
+display_name = "SSD NVMe 1TB"
+description = "Armazenamento rápido para datasets (0.5 TF, 10W)."
+item_type = "storage"
+slot_type = 3
+compute_tf = 0.5
+power_watts = 10.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Items/SSD_NVMe"]
+mesh = SubResource("Mesh_SSD")
+
+[node name="Collision" type="CollisionShape3D" parent="Items/SSD_NVMe"]
+shape = SubResource("Shape_SSD")
+
+[node name="CPU_Incompatible" type="RigidBody3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.96, -13.0)
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("6_hw")
+display_name = "CPU Legada L-400"
+description = "Processador socket N-LGA incompatível com N-AM5."
+item_type = "cpu"
+slot_type = 1
+socket_type = "N-LGA"
+compute_tf = 2.0
+power_watts = 95.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Items/CPU_Incompatible"]
+mesh = SubResource("Mesh_CPU")
+
+[node name="Collision" type="CollisionShape3D" parent="Items/CPU_Incompatible"]
+shape = SubResource("Shape_CPU")
