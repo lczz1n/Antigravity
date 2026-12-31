@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://main_scene_001"]
+
+[ext_resource type="PackedScene" uid="uid://garage_world_001" path="res://scenes/world/Garage.tscn" id="1_garage"]
+[ext_resource type="PackedScene" uid="uid://player_fp_001" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://mobile_hud_001" path="res://scenes/ui/MobileHUD.tscn" id="3_hud"]
+
+[node name="Main" type="Node3D"]
+
+[node name="Garage" parent="." instance=ExtResource("1_garage")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 2.2)
+
+[node name="MobileHUD" parent="." instance=ExtResource("3_hud")]

@@ -1,0 +1,354 @@
+[gd_scene load_steps=27 format=3 uid="uid://garage_world_001"]
+
+[ext_resource type="Script" path="res://scripts/world/GarageWorld.gd" id="1_world"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
+sky_top_color = Color(0.18, 0.28, 0.42, 1)
+sky_horizon_color = Color(0.45, 0.56, 0.68, 1)
+ground_bottom_color = Color(0.1, 0.12, 0.14, 1)
+ground_horizon_color = Color(0.25, 0.28, 0.32, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("SkyMat_1")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.6, 0.68, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_ConcreteFloor"]
+albedo_color = Color(0.24, 0.26, 0.29, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_GarageWall"]
+albedo_color = Color(0.62, 0.65, 0.68, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_ShedWall"]
+albedo_color = Color(0.32, 0.37, 0.43, 1)
+metallic = 0.25
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Mat_MetalDark"]
+albedo_color = Color(0.14, 0.16, 0.19, 1)
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_WoodBench"]
+albedo_color = Color(0.46, 0.33, 0.2, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_AccentCyan"]
+albedo_color = Color(0.05, 0.75, 0.85, 1)
+emission_enabled = true
+emission = Color(0.05, 0.75, 0.85, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_LedLight"]
+albedo_color = Color(0.95, 0.98, 1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.96, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="Mesh_GarageFloor"]
+material = SubResource("Mat_ConcreteFloor")
+size = Vector3(8, 0.2, 8)
+
+[sub_resource type="BoxShape3D" id="Shape_GarageFloor"]
+size = Vector3(8, 0.2, 8)
+
+[sub_resource type="BoxMesh" id="Mesh_ShedFloor"]
+material = SubResource("Mat_ConcreteFloor")
+size = Vector3(12, 0.2, 10)
+
+[sub_resource type="BoxShape3D" id="Shape_ShedFloor"]
+size = Vector3(12, 0.2, 10)
+
+[sub_resource type="BoxMesh" id="Mesh_Wall8m"]
+material = SubResource("Mat_GarageWall")
+size = Vector3(8, 3.6, 0.25)
+
+[sub_resource type="BoxShape3D" id="Shape_Wall8m"]
+size = Vector3(8, 3.6, 0.25)
+
+[sub_resource type="BoxMesh" id="Mesh_WallDoorSeg"]
+material = SubResource("Mat_GarageWall")
+size = Vector3(2.8, 3.6, 0.25)
+
+[sub_resource type="BoxShape3D" id="Shape_WallDoorSeg"]
+size = Vector3(2.8, 3.6, 0.25)
+
+[sub_resource type="BoxMesh" id="Mesh_ShedWall12m"]
+material = SubResource("Mat_ShedWall")
+size = Vector3(12, 4.2, 0.25)
+
+[sub_resource type="BoxShape3D" id="Shape_ShedWall12m"]
+size = Vector3(12, 4.2, 0.25)
+
+[sub_resource type="BoxMesh" id="Mesh_ShedWall10m"]
+material = SubResource("Mat_ShedWall")
+size = Vector3(0.25, 4.2, 10)
+
+[sub_resource type="BoxShape3D" id="Shape_ShedWall10m"]
+size = Vector3(0.25, 4.2, 10)
+
+[sub_resource type="BoxMesh" id="Mesh_Bench"]
+material = SubResource("Mat_WoodBench")
+size = Vector3(2.4, 0.9, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_Bench"]
+size = Vector3(2.4, 0.9, 0.9)
+
+[sub_resource type="BoxMesh" id="Mesh_Rack"]
+material = SubResource("Mat_MetalDark")
+size = Vector3(1.0, 2.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_Rack"]
+size = Vector3(1.0, 2.2, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_Shelf"]
+material = SubResource("Mat_MetalDark")
+size = Vector3(2.0, 2.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="Shape_Shelf"]
+size = Vector3(2.0, 2.0, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_PCCase"]
+material = SubResource("Mat_MetalDark")
+size = Vector3(0.24, 0.48, 0.48)
+
+[sub_resource type="BoxMesh" id="Mesh_Monitor"]
+material = SubResource("Mat_MetalDark")
+size = Vector3(0.65, 0.4, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_ScreenGlow"]
+material = SubResource("Mat_AccentCyan")
+size = Vector3(0.6, 0.34, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_LedBar"]
+material = SubResource("Mat_LedLight")
+size = Vector3(2.2, 0.08, 0.16)
+
+[node name="Garage" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 2.2)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 8, 0)
+light_energy = 0.85
+shadow_enabled = true
+directional_shadow_max_distance = 35.0
+
+[node name="GarageArea" type="Node3D" parent="."]
+
+[node name="GarageFloor" type="StaticBody3D" parent="GarageArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="GarageArea/GarageFloor"]
+mesh = SubResource("Mesh_GarageFloor")
+
+[node name="Collision" type="CollisionShape3D" parent="GarageArea/GarageFloor"]
+shape = SubResource("Shape_GarageFloor")
+
+[node name="GarageRoof" type="StaticBody3D" parent="GarageArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="GarageArea/GarageRoof"]
+mesh = SubResource("Mesh_GarageFloor")
+
+[node name="Collision" type="CollisionShape3D" parent="GarageArea/GarageRoof"]
+shape = SubResource("Shape_GarageFloor")
+
+[node name="WallFrontDoor" type="StaticBody3D" parent="GarageArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GarageArea/WallFrontDoor"]
+mesh = SubResource("Mesh_Wall8m")
+
+[node name="Collision" type="CollisionShape3D" parent="GarageArea/WallFrontDoor"]
+shape = SubResource("Shape_Wall8m")
+
+[node name="WallLeft" type="StaticBody3D" parent="GarageArea"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 1.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="GarageArea/WallLeft"]
+mesh = SubResource("Mesh_Wall8m")
+
+[node name="Collision" type="CollisionShape3D" parent="GarageArea/WallLeft"]
+shape = SubResource("Shape_Wall8m")
+
+[node name="WallRight" type="StaticBody3D" parent="GarageArea"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 1.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="GarageArea/WallRight"]
+mesh = SubResource("Mesh_Wall8m")
+
+[node name="Collision" type="CollisionShape3D" parent="GarageArea/WallRight"]
+shape = SubResource("Shape_Wall8m")
+
+[node name="WallBackLeft" type="StaticBody3D" parent="GarageArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.8, -4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GarageArea/WallBackLeft"]
+mesh = SubResource("Mesh_WallDoorSeg")
+
+[node name="Collision" type="CollisionShape3D" parent="GarageArea/WallBackLeft"]
+shape = SubResource("Shape_WallDoorSeg")
+
+[node name="WallBackRight" type="StaticBody3D" parent="GarageArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.8, -4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GarageArea/WallBackRight"]
+mesh = SubResource("Mesh_WallDoorSeg")
+
+[node name="Collision" type="CollisionShape3D" parent="GarageArea/WallBackRight"]
+shape = SubResource("Shape_WallDoorSeg")
+
+[node name="GarageLight" type="OmniLight3D" parent="GarageArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 1.6
+omni_range = 9.0
+
+[node name="GarageLedMesh" type="MeshInstance3D" parent="GarageArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 0)
+mesh = SubResource("Mesh_LedBar")
+
+[node name="ShedArea" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+
+[node name="ShedFloor" type="StaticBody3D" parent="ShedArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ShedArea/ShedFloor"]
+mesh = SubResource("Mesh_ShedFloor")
+
+[node name="Collision" type="CollisionShape3D" parent="ShedArea/ShedFloor"]
+shape = SubResource("Shape_ShedFloor")
+
+[node name="ShedRoof" type="StaticBody3D" parent="ShedArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ShedArea/ShedRoof"]
+mesh = SubResource("Mesh_ShedFloor")
+
+[node name="Collision" type="CollisionShape3D" parent="ShedArea/ShedRoof"]
+shape = SubResource("Shape_ShedFloor")
+
+[node name="ShedWallBack" type="StaticBody3D" parent="ShedArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="ShedArea/ShedWallBack"]
+mesh = SubResource("Mesh_ShedWall12m")
+
+[node name="Collision" type="CollisionShape3D" parent="ShedArea/ShedWallBack"]
+shape = SubResource("Shape_ShedWall12m")
+
+[node name="ShedWallLeft" type="StaticBody3D" parent="ShedArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ShedArea/ShedWallLeft"]
+mesh = SubResource("Mesh_ShedWall10m")
+
+[node name="Collision" type="CollisionShape3D" parent="ShedArea/ShedWallLeft"]
+shape = SubResource("Shape_ShedWall10m")
+
+[node name="ShedWallRight" type="StaticBody3D" parent="ShedArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ShedArea/ShedWallRight"]
+mesh = SubResource("Mesh_ShedWall10m")
+
+[node name="Collision" type="CollisionShape3D" parent="ShedArea/ShedWallRight"]
+shape = SubResource("Shape_ShedWall10m")
+
+[node name="ShedLight1" type="OmniLight3D" parent="ShedArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3.7, 0)
+light_color = Color(0.82, 0.94, 1, 1)
+light_energy = 1.8
+omni_range = 11.0
+
+[node name="ShedLight2" type="OmniLight3D" parent="ShedArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3.7, 0)
+light_color = Color(0.82, 0.94, 1, 1)
+light_energy = 1.8
+omni_range = 11.0
+
+[node name="ShedLed1" type="MeshInstance3D" parent="ShedArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 4.15, 0)
+mesh = SubResource("Mesh_LedBar")
+
+[node name="ShedLed2" type="MeshInstance3D" parent="ShedArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 4.15, 0)
+mesh = SubResource("Mesh_LedBar")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="WorkbenchMain" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.3, 0.45, 0.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/WorkbenchMain"]
+mesh = SubResource("Mesh_Bench")
+
+[node name="Collision" type="CollisionShape3D" parent="Props/WorkbenchMain"]
+shape = SubResource("Shape_Bench")
+
+[node name="StarterPC" type="Node3D" parent="Props/WorkbenchMain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.69, 0)
+
+[node name="Case" type="MeshInstance3D" parent="Props/WorkbenchMain/StarterPC"]
+mesh = SubResource("Mesh_PCCase")
+
+[node name="StarterMonitor" type="Node3D" parent="Props/WorkbenchMain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.68, -0.1)
+
+[node name="Frame" type="MeshInstance3D" parent="Props/WorkbenchMain/StarterMonitor"]
+mesh = SubResource("Mesh_Monitor")
+
+[node name="Screen" type="MeshInstance3D" parent="Props/WorkbenchMain/StarterMonitor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
+mesh = SubResource("Mesh_ScreenGlow")
+
+[node name="ShelfGarageRight" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.5, 1.0, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/ShelfGarageRight"]
+mesh = SubResource("Mesh_Shelf")
+
+[node name="Collision" type="CollisionShape3D" parent="Props/ShelfGarageRight"]
+shape = SubResource("Shape_Shelf")
+
+[node name="RackShed1" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.1, -12.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/RackShed1"]
+mesh = SubResource("Mesh_Rack")
+
+[node name="Collision" type="CollisionShape3D" parent="Props/RackShed1"]
+shape = SubResource("Shape_Rack")
+
+[node name="RackShed2" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.1, -12.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/RackShed2"]
+mesh = SubResource("Mesh_Rack")
+
+[node name="Collision" type="CollisionShape3D" parent="Props/RackShed2"]
+shape = SubResource("Shape_Rack")
+
+[node name="WorkbenchShed" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.45, -13.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Props/WorkbenchShed"]
+mesh = SubResource("Mesh_Bench")
+
+[node name="Collision" type="CollisionShape3D" parent="Props/WorkbenchShed"]
+shape = SubResource("Shape_Bench")
