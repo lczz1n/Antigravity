@@ -17,5 +17,14 @@ signal computer_state_changed(computer: Node3D, new_state: int)
 signal component_installed(computer: Node3D, slot_name: String, component_name: String)
 signal component_removed(computer: Node3D, slot_name: String, component_name: String)
 
-# Future multiplayer & economy hooks (prepared for Phases 4-8)
+# Phase 4: Economy, Energy & Progression signals
+signal balance_changed(new_balance: float, delta: float)
+signal income_updated(net_income_per_sec: float, active_tf: float)
+signal energy_grid_changed(used_watts: float, max_watts: float, overloaded: bool)
+signal progression_level_up(new_level: int, level_title: String)
+signal item_purchased(item_id: String, price: float)
+signal item_sold(item_name: String, refund: float)
+signal shop_ui_requested
+
+# Future multiplayer & economy hooks (prepared for Phases 5-8)
 signal network_object_state_changed(object_id: String, state_data: Dictionary)

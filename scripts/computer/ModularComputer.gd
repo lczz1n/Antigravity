@@ -249,6 +249,9 @@ func power_on() -> bool:
 	if not has_sufficient_power():
 		_last_feedback = "Fonte insuficiente (%dW > %dW)." % [int(get_total_power_watts()), int(get_psu_capacity_watts())]
 		return false
+	if not GenerationSystem.can_draw_power(get_total_power_watts()):
+		_last_feedback = "Rede sobrecarregada! Faça upgrade do disjuntor."
+		return false
 	_set_state(ComputerState.RUNNING)
 	_last_feedback = ""
 	return true

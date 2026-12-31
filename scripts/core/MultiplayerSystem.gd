@@ -15,10 +15,15 @@ enum SessionMode {
 var current_mode: SessionMode = SessionMode.SOLO
 var local_peer_id: int = 1
 var current_shed_owner_id: int = 1
+var shared_wallet_enabled: bool = true
 
 
 func is_multiplayer_active() -> bool:
 	return current_mode != SessionMode.SOLO
+
+
+func is_shared_wallet_enabled() -> bool:
+	return is_multiplayer_active() and shared_wallet_enabled
 
 
 func is_local_authority(owner_peer_id: int = 1) -> bool:

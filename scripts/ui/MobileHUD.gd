@@ -17,6 +17,12 @@ class_name MobileHUD
 @onready var inspect_desc: Label = $Root/InspectOverlay/InfoPanel/VBox/InspectDesc
 @onready var inspect_close_button: Button = $Root/InspectOverlay/InfoPanel/VBox/CloseInspectButton
 @onready var computer_assembly_ui: ComputerAssemblyUI = $Root/ComputerAssemblyUI
+@onready var shop_ui: ShopUI = $Root/ShopUI
+@onready var shop_button: Button = $Root/TopBar/HBox/ShopButton
+@onready var balance_hud_label: Label = $Root/TopBar/HBox/BalanceLabel
+@onready var income_hud_label: Label = $Root/TopBar/HBox/IncomeLabel
+@onready var energy_hud_label: Label = $Root/TopBar/HBox/EnergyLabel
+@onready var level_hud_label: Label = $Root/TopBar/HBox/LevelLabel
 
 var _player: PlayerController = null
 var _primary_action_id: String = ""
@@ -31,6 +37,15 @@ func _ready() -> void:
 	GameEvents.carry_state_changed.connect(_on_carry_state_changed)
 	GameEvents.inspect_state_changed.connect(_on_inspect_state_changed)
 	GameEvents.computer_ui_requested.connect(_on_computer_ui_requested)
+	GameEvents.shop_ui_requested.connect(_on_shop_ui_requested)
+	GameEvents.balance_changed.connect(_on_balance_changed)
+	GameEvents.income_updated.connect(_on_income_updated)
+	GameEvents.energy_grid_changed.connect(_on_energy_grid_changed)
+	GameEvents.progression_level_up.connect(_on_progression_level_up)
+
+	if shop_button:
+		shop_button.pressed.connect(_on_shop_ui_requested)
+	_refresh_economy_hud()
 
 	var existing_player := get_tree().get_first_node_in_group("player")
 	if existing_player is PlayerController:
@@ -182,3 +197,38 @@ func _on_computer_ui_requested(computer: Node3D) -> void:
 	if computer_assembly_ui and computer is ModularComputer:
 		var inter: InteractionSystem = _player.interaction_system if _player else null
 		computer_assembly_ui.open_for_computer(computer as ModularComputer, inter)
+
+
+func _on_shop_ui_requested() -> void:
+	if shop_ui:
+		var inter: InteractionSystem = _player.interaction_system if _player else null
+		shop_ui.open_shop(inter)
+
+
+func _refresh_economy_hud() -> void:
+	_on_balance_changed(EconomySystem.balance, 0.0)
+	_on_income_updated(EconomySystem.get_net_income_per_sec(), ComputerSystem.get_total_active_tf())
+	_on_energy_grid_changed(GenerationSystem.get_used_watts(), GenerationSystem.max_grid_watts, GenerationSystem.is_overloaded())
+	_on_progression_level_up(ProgressionSystem.current_level, ProgressionSystem.current_title)
+
+
+func _on_balance_changed(new_balance: float, _delta: float) -> void:
+	if balance_hud_label:
+		balance_hud_label.text = "Saldo: $%.2f" % new_balance
+
+
+func _on_income_updated(net_income: float, active_tf: float) -> void:
+	if income_hud_label:
+		var sign_str := "+" if net_income >= 0.0 else ""
+		income_hud_label.text = "Renda: %s$%.2f/s | %.1f TF" % [sign_str, net_income, active_tf]
+
+
+func _on_energy_grid_changed(used_watts: float, max_watts: float, overloaded: bool) -> void:
+	if energy_hud_label:
+		var prefix := "ALERTA " if overloaded else ""
+		energy_hud_label.text = "%sEnergia: %d/%dW" % [prefix, int(used_watts), int(max_watts)]
+
+
+func _on_progression_level_up(new_level: int, _title: String) -> void:
+	if level_hud_label:
+		level_hud_label.text = "Nv.%d" % new_level

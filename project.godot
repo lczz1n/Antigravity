@@ -21,6 +21,10 @@ config/icon="res://icon.svg"
 GameEvents="*res://scripts/core/GameEvents.gd"
 MultiplayerSystem="*res://scripts/core/MultiplayerSystem.gd"
 ComputerSystem="*res://scripts/computer/ComputerSystem.gd"
+GenerationSystem="*res://scripts/economy/GenerationSystem.gd"
+ProgressionSystem="*res://scripts/economy/ProgressionSystem.gd"
+EconomySystem="*res://scripts/economy/EconomySystem.gd"
+ShopSystem="*res://scripts/economy/ShopSystem.gd"
 
 [display]
 
