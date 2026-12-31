@@ -15,6 +15,9 @@ var _controls_enabled: bool = true
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
+@onready var carry_anchor: Node3D = $Head/Camera3D/CarryAnchor
+@onready var inspect_anchor: Node3D = $Head/Camera3D/InspectAnchor
+@onready var interaction_system: InteractionSystem = $InteractionSystem
 
 
 func _ready() -> void:
@@ -23,6 +26,8 @@ func _ready() -> void:
 		camera.current = is_local
 	if is_local:
 		add_to_group("player")
+		if interaction_system:
+			interaction_system.setup(self, interaction_ray, carry_anchor, inspect_anchor)
 		GameEvents.ui_modal_state_changed.connect(_on_ui_modal_state_changed)
 		GameEvents.player_spawned.emit(self)
 

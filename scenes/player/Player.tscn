@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://player_fp_001"]
+[gd_scene load_steps=4 format=3 uid="uid://player_fp_001"]
 
 [ext_resource type="Script" path="res://scripts/player/PlayerController.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/interaction/InteractionSystem.gd" id="2_inter"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_Player"]
 radius = 0.35
@@ -26,3 +27,12 @@ far = 100.0
 [node name="InteractionRay" type="RayCast3D" parent="Head/Camera3D"]
 target_position = Vector3(0, 0, -3)
 collision_mask = 5
+
+[node name="CarryAnchor" type="Node3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, -0.24, -0.78)
+
+[node name="InspectAnchor" type="Node3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.68)
+
+[node name="InteractionSystem" type="Node" parent="."]
+script = ExtResource("2_inter")

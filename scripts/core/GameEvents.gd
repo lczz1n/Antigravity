@@ -1,11 +1,15 @@
 extends Node
 ## Central event bus for decoupled communication between game systems.
-## Keeps Phase 1 controls and future systems (Interaction, Computer, Economy, Multiplayer) modular.
+## Keeps controls, interaction, computers, economy, and multiplayer modular.
 
 signal interact_pressed
 signal interact_target_changed(target_name: String, prompt_text: String)
+signal interaction_actions_changed(target_name: String, state_text: String, actions: Array)
+signal hold_progress_changed(action_id: String, progress: float, active: bool)
+signal carry_state_changed(is_carrying: bool, item_name: String)
+signal inspect_state_changed(is_inspecting: bool, item_name: String, item_description: String)
 signal player_spawned(player: Node3D)
 signal ui_modal_state_changed(is_open: bool)
 
-# Future multiplayer & economy hooks (prepared for Phases 2-8)
+# Future multiplayer & economy hooks (prepared for Phases 3-8)
 signal network_object_state_changed(object_id: String, state_data: Dictionary)
